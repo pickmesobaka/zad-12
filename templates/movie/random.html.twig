@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Случайный фильм{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <h2 class="mb-0">🎲 Случайный фильм</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <h3>{{ movie.title }}</h3>
+                        <strong>Год выпуска:</strong> {{ movie.year }}
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <strong>Описание:</strong>
+                        <p class="mt-2">{{ movie.description }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <a href="{{ path('app_movie') }}" class="btn btn-secondary">
+                    ← К списку фильмов
+                </a>
+                <a href="{{ path('app_movie_random') }}" class="btn btn-primary">
+                    🎲 Другой случайный фильм
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
